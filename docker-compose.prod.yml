@@ -1,0 +1,118 @@
+# docker-compose.prod.yml
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: securechain_prod_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
+      POSTGRES_DB: securechain
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    networks:
+      - securechain_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: securechain_prod_redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata_prod:/data
+    networks:
+      - securechain_net
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: securechain_prod_rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?RABBITMQ_USER must be set}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?RABBITMQ_PASS must be set}
+    networks:
+      - securechain_net
+
+  api-gateway:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/securechain-backend:latest
+    container_name: securechain_prod_api
+    restart: always
+    command: ["node", "src/server.js"]
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD}@postgres:5432/securechain
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASS}@rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      ADMIN_SECRET_CODE: ${ADMIN_SECRET_CODE:-}
+      CLIENT_URL: https://${DOMAIN_NAME:-localhost}
+    networks:
+      - securechain_net
+
+  zk-prover:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/securechain-backend:latest
+    container_name: securechain_prod_prover
+    restart: always
+    command: ["node", "src/workers/vote.processor.js"]
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD}@postgres:5432/securechain
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASS}@rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+    deploy:
+      replicas: 2
+    networks:
+      - securechain_net
+
+  consensus-engine:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/securechain-backend:latest
+    container_name: securechain_prod_consensus
+    restart: always
+    command: ["node", "src/workers/consensus.worker.js"]
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD}@postgres:5432/securechain
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      L1_RPC_URL: ${L1_RPC_URL:-}
+      L1_ADMIN_PRIVATE_KEY: ${L1_ADMIN_PRIVATE_KEY:-}
+      L1_CONTRACT_ADDRESS: ${L1_CONTRACT_ADDRESS:-}
+    deploy:
+      replicas: 1
+    networks:
+      - securechain_net
+
+  frontend:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/securechain-frontend:latest
+    container_name: securechain_prod_web
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - api-gateway
+    networks:
+      - securechain_net
+
+networks:
+  securechain_net:
+    driver: bridge
+
+volumes:
+  pgdata_prod:
+  redisdata_prod:

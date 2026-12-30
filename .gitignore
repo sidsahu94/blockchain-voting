@@ -1,0 +1,15 @@
+# .gitignore
+node_modules/
+dist/
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+coverage/
+backend/node_modules/
+frontend/node_modules/
+blockchain/__pycache__/
+*.log
+*.db

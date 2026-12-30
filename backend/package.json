@@ -1,0 +1,47 @@
+{
+  "name": "securechain-backend",
+  "version": "4.0.0",
+  "description": "Enterprise PBFT Blockchain Voting Node",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "lint": "eslint src/**/*.js",
+    "test": "node --test --test-force-exit tests/core.test.js && node simulation/runner.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "bcryptjs": "^2.4.3",
+    "bignumber.js": "^9.1.2",
+    "circomlibjs": "^0.1.7",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.11.1",
+    "express": "^4.18.3",
+    "express-prom-bundle": "^7.0.0",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3",
+    "prom-client": "^15.1.0",
+    "rate-limit-redis": "^4.3.1",
+    "secrets.js-grempe": "^2.0.0",
+    "snarkjs": "^0.7.3",
+    "socket.io": "^4.7.4",
+    "tesseract.js": "^5.0.4",
+    "uuid": "^9.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

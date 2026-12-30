@@ -1,0 +1,49 @@
+# docker-compose.yml
+# Local Development Environment
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: securechain_dev_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-devuser}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-devlocalpass}
+    networks:
+      - dev_net
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: securechain_dev_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-devlocalpass}
+      POSTGRES_DB: securechain
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    networks:
+      - dev_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: securechain_dev_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata_dev:/data
+    networks:
+      - dev_net
+
+networks:
+  dev_net:
+    driver: bridge
+
+volumes:
+  pgdata_dev:
+  redisdata_dev:

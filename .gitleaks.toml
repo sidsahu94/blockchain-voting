@@ -1,0 +1,16 @@
+# .gitleaks.toml
+title = "SecureChain Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore documented placeholder values and historical untracked-now placeholder .env entry"
+regexes = [
+  '''0xYourPrivateKey''',
+  '''YOUR_API_KEY''',
+  '''CHANGE_ME'''
+]
+commits = [
+  "ad411e9d247fbffc1f35ae85d740ea5db7d54c0f"
+]

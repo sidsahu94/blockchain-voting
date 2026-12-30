@@ -1,0 +1,118 @@
+# k8s/securechain-deployment.yaml
+
+# ---------------------------------------------------------
+# 1. STATELESS API GATEWAY (Scales Horizontally)
+# ---------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securechain-api-gateway
+  labels:
+    app: securechain-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: securechain-api
+  template:
+    metadata:
+      labels:
+        app: securechain-api
+    spec:
+      containers:
+      - name: api-gateway
+        image: your-dockerhub-user/securechain-backend:latest
+        command: ["node", "src/server.js"]
+        envFrom:
+        - secretRef:
+            name: securechain-secrets
+        ports:
+        - containerPort: 4000
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+
+---
+# ---------------------------------------------------------
+# 2. ZK-SNARK PROVER WORKERS (Heavy CPU - Scales Horizontally)
+# ---------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securechain-zk-prover
+  labels:
+    app: securechain-worker
+spec:
+  replicas: 5 
+  selector:
+    matchLabels:
+      app: securechain-worker
+  template:
+    metadata:
+      labels:
+        app: securechain-worker
+    spec:
+      containers:
+      - name: zk-prover
+        image: your-dockerhub-user/securechain-backend:latest
+        command: ["node", "src/workers/vote.processor.js"]
+        envFrom:
+        - secretRef:
+            name: securechain-secrets
+        resources:
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
+
+---
+# ---------------------------------------------------------
+# 3. PBFT CONSENSUS ENGINE (SINGLETON - DO NOT SCALE)
+# 🛠️ FIX: Extracted from the API Gateway. Must run as a singleton.
+# ---------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securechain-consensus
+  labels:
+    app: securechain-consensus
+spec:
+  replicas: 1 # MUST BE 1
+  strategy:
+    type: Recreate # Ensures old pod is completely killed before new one boots to prevent Split-Brain
+  selector:
+    matchLabels:
+      app: securechain-consensus
+  template:
+    metadata:
+      labels:
+        app: securechain-consensus
+    spec:
+      containers:
+      - name: consensus-engine
+        image: your-dockerhub-user/securechain-backend:latest
+        command: ["node", "src/workers/consensus.worker.js"]
+        envFrom:
+        - secretRef:
+            name: securechain-secrets
+        resources:
+          limits:
+            cpu: "800m"
+            memory: "1Gi"
+
+---
+# ---------------------------------------------------------
+# 4. LOAD BALANCER SERVICE
+# ---------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: securechain-api-service
+spec:
+  type: LoadBalancer 
+  selector:
+    app: securechain-api # Only routes external traffic to the API Gateway
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 4000
