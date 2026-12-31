@@ -184,10 +184,10 @@ export default function Register({ onOpenLegal, theme, onToggleTheme }) {
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Civic Paper theme' : 'Charcoal theme'}
+              aria-label={theme === 'light' ? 'Navy Dark theme' : 'Civic Paper theme'}
               className="px-2.5 py-1.5 text-xs font-mono border border-ink/20 bg-inset hover:bg-stone text-ink-secondary hover:text-ink rounded-sm transition-colors duration-150"
             >
-              {theme === 'dark' ? 'Civic Paper' : 'Charcoal'}
+              {theme === 'light' ? 'Navy Dark' : 'Civic Paper'}
             </button>
           )}
           <button
@@ -227,7 +227,7 @@ export default function Register({ onOpenLegal, theme, onToggleTheme }) {
                     <ChevronLeftIcon className="w-4 h-4" />
                   </button>
                 )}
-                <h1 id="onboarding-title" className="text-lg font-semibold text-ink">
+                <h1 id="onboarding-title" className="font-serif text-xl font-semibold text-ink">
                   Establish Cryptographic Identity
                 </h1>
               </div>

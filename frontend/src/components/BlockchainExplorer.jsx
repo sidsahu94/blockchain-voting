@@ -2,7 +2,7 @@
 // Real PostgreSQL-backed PBFT block chain & hash-linkage explorer (zero mock blocks)
 import { useEffect, useState } from 'react';
 import api from '../api/client.js';
-import { AlertIcon, CheckIcon, DatabaseIcon, LockIcon, ShieldIcon } from './Icons.jsx';
+import { AlertIcon, CheckIcon, CopyIcon, DatabaseIcon, LockIcon, ShieldIcon } from './Icons.jsx';
 import { SkeletonCardList } from './Skeleton.jsx';
 
 const shortHash = (h) => {
@@ -16,6 +16,14 @@ export default function BlockchainExplorer() {
   const [dbState, setDbState] = useState('loading');
   const [selected, setSelected] = useState(null);
   const [summary, setSummary] = useState(null);
+  const [copiedField, setCopiedField] = useState('');
+
+  const copyValue = (key, val) => {
+    if (!val) return;
+    navigator.clipboard.writeText(val);
+    setCopiedField(key);
+    setTimeout(() => setCopiedField(''), 1800);
+  };
 
   const [nullifierInput, setNullifierInput] = useState('');
   const [receipt, setReceipt] = useState(null);
@@ -73,7 +81,7 @@ export default function BlockchainExplorer() {
               <DatabaseIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-ink">Immutable Block Explorer</h2>
+              <h2 className="font-serif text-2xl font-semibold text-ink">Immutable Block Explorer</h2>
               <p className="text-xs font-mono text-ink-muted mt-0.5">
                 PBFT FINALIZED HASH CHAIN &amp; MERKLE ROOT AUDIT
               </p>
@@ -244,26 +252,64 @@ export default function BlockchainExplorer() {
                     FINALIZED
                   </span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                  <div className="p-3 bg-inset border border-ink/12 rounded-xs">
-                    <div className="text-ink-muted mb-1">BLOCK HASH</div>
-                    <div className="text-ink break-all">{selected.hash}</div>
-                  </div>
-                  <div className="p-3 bg-inset border border-ink/12 rounded-xs">
-                    <div className="text-ink-muted mb-1">PREVIOUS HASH</div>
-                    <div className="text-ink break-all">{selected.previousHash}</div>
-                  </div>
-                  <div className="p-3 bg-inset border border-ink/12 rounded-xs">
-                    <div className="text-ink-muted mb-1">MERKLE ROOT</div>
-                    <div className="text-cyanledger-ink break-all">{selected.merkleRoot}</div>
-                  </div>
-                  <div className="p-3 bg-inset border border-ink/12 rounded-xs">
-                    <div className="text-ink-muted mb-1">NONCE / BALLOTS / TIMESTAMP</div>
-                    <div className="text-ink tabular-figures">
-                      {selected.nonce} / {selected.txCount} / {new Date(selected.timestamp).toLocaleString()}
+                <details open className="group">
+                  <summary className="cursor-pointer text-xs font-mono text-ink-secondary mb-3 select-none">
+                    Technical Block Evidence (Expand / Collapse)
+                  </summary>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+                    <div className="p-3 bg-inset border border-ink/12 rounded-xs space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-ink-muted">
+                        <span>BLOCK HASH</span>
+                        <button
+                          type="button"
+                          onClick={() => copyValue('hash', selected.hash)}
+                          aria-label="Copy full block hash"
+                          className="inline-flex items-center gap-1 text-pine-ink hover:underline"
+                        >
+                          {copiedField === 'hash' ? <CheckIcon className="w-3.5 h-3.5" /> : <CopyIcon className="w-3.5 h-3.5" />}
+                          <span>{copiedField === 'hash' ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                      <div className="text-ink break-all">{selected.hash}</div>
+                    </div>
+                    <div className="p-3 bg-inset border border-ink/12 rounded-xs space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-ink-muted">
+                        <span>PREVIOUS HASH</span>
+                        <button
+                          type="button"
+                          onClick={() => copyValue('prev', selected.previousHash)}
+                          aria-label="Copy previous block hash"
+                          className="inline-flex items-center gap-1 text-pine-ink hover:underline"
+                        >
+                          {copiedField === 'prev' ? <CheckIcon className="w-3.5 h-3.5" /> : <CopyIcon className="w-3.5 h-3.5" />}
+                          <span>{copiedField === 'prev' ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                      <div className="text-ink break-all">{selected.previousHash}</div>
+                    </div>
+                    <div className="p-3 bg-inset border border-ink/12 rounded-xs space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-ink-muted">
+                        <span>MERKLE ROOT</span>
+                        <button
+                          type="button"
+                          onClick={() => copyValue('merkle', selected.merkleRoot)}
+                          aria-label="Copy Merkle root"
+                          className="inline-flex items-center gap-1 text-pine-ink hover:underline"
+                        >
+                          {copiedField === 'merkle' ? <CheckIcon className="w-3.5 h-3.5" /> : <CopyIcon className="w-3.5 h-3.5" />}
+                          <span>{copiedField === 'merkle' ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                      <div className="text-cyanledger-ink break-all">{selected.merkleRoot}</div>
+                    </div>
+                    <div className="p-3 bg-inset border border-ink/12 rounded-xs space-y-1">
+                      <div className="text-ink-muted">NONCE / BALLOTS / TIMESTAMP (UTC)</div>
+                      <div className="text-ink tabular-figures">
+                        {selected.nonce} / {selected.txCount} / {new Date(selected.timestamp).toISOString()}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </details>
               </div>
             )}
           </div>

@@ -158,7 +158,7 @@ export default function VoterDashboard() {
         <div className="border-b border-ink/10 pb-5">
           <div className="flex items-center gap-2.5">
             <VoteIcon className="w-5 h-5 text-pine" />
-            <h2 className="text-xl font-semibold text-ink">Network Directives</h2>
+            <h2 className="font-serif text-2xl font-semibold text-ink">Network Directives</h2>
           </div>
           <p className="text-sm text-ink-secondary mt-1.5 max-w-2xl">
             Select an active directive to review verified candidate dossiers and authorize a zero-knowledge ballot.
@@ -468,7 +468,7 @@ export default function VoterDashboard() {
                 </p>
 
                 {ballotReceipt && (
-                  <div className="text-left space-y-3 pt-2 border-t border-ink/10">
+                  <div className="text-left space-y-3 pt-2 border-t border-ink/10 sc-receipt-settle">
                     <div className="text-[11px] font-mono text-ink-muted">
                       BALLOT NULLIFIER RECEIPT ({ballotReceipt.status})
                     </div>

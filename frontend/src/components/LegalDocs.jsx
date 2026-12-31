@@ -30,7 +30,7 @@ export default function LegalDocs({ docType, onClose, onSwitchDoc }) {
             ) : (
               <ShieldIcon className="w-5 h-5 text-pine" />
             )}
-            <h2 id="legal-doc-title" className="text-base font-semibold text-ink">
+            <h2 id="legal-doc-title" className="font-serif text-lg font-semibold text-ink">
               {isTos ? 'Terms of Service' : 'Privacy Policy'}
             </h2>
           </div>

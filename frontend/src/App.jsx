@@ -17,13 +17,13 @@ export default function App() {
   const { user, showRegister } = useContext(AuthContext);
   const [legalDoc, setLegalDoc] = useState(() => getLegalDocFromPath(window.location.pathname));
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('sc_theme');
-    return saved === 'light' ? 'light' : 'dark';
+    const saved = localStorage.getItem('sc_theme_civic');
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('sc_theme', theme);
+    localStorage.setItem('sc_theme_civic', theme);
   }, [theme]);
 
   useEffect(() => {

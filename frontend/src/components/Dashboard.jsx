@@ -49,7 +49,7 @@ export default function Dashboard({ onOpenLegal, theme, onToggleTheme }) {
               <ShieldIcon className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-ink leading-none">SecureChain</h1>
+              <h1 className="font-serif text-xl font-semibold text-ink leading-none">SecureChain</h1>
               <div className="flex items-center gap-2.5 mt-1 text-xs font-mono text-ink-muted">
                 <span className="inline-flex items-center gap-1.5 text-pine-ink font-medium">
                   <span className="w-1.5 h-1.5 bg-pine rounded-xs" />
@@ -66,10 +66,10 @@ export default function Dashboard({ onOpenLegal, theme, onToggleTheme }) {
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Civic Paper theme' : 'Charcoal theme'}
+                aria-label={theme === 'light' ? 'Navy Dark theme' : 'Civic Paper theme'}
                 className="px-2.5 py-1.5 text-xs font-mono border border-ink/20 bg-stone hover:bg-paper text-ink-secondary hover:text-ink rounded-sm transition-colors duration-150"
               >
-                {theme === 'dark' ? 'Paper' : 'Charcoal'}
+                {theme === 'light' ? 'Navy Dark' : 'Paper'}
               </button>
             )}
             <nav className="hidden lg:flex items-center gap-1 bg-stone p-1 rounded-sm border border-ink/15" aria-label="Main sections">

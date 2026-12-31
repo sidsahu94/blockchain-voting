@@ -1,37 +1,42 @@
----
-version: "3.0.0"
-name: "SecureChain Ledger — Verifiable Digital Governance Infrastructure"
----
+# SECURECHAIN LEDGER — DESIGN SYSTEM & EXPERIENCE SPECIFICATION
+**Version:** 1.0 · **Product:** SecureChain Ledger  
+**Design category:** Civic technology / verifiable governance · **Primary experience:** Public trust and auditability
 
-# DESIGN.md — SecureChain Ledger
+> This specification is unique to SecureChain. Trust, comprehension and verifiability outrank visual spectacle.
 
-## 1. Visual Identity & Art Direction (Light Civic Authority Default)
+## 1. Product design thesis
 
-SecureChain is **trusted public digital governance and verifiable voting infrastructure** — NOT another dark crypto/admin template.
+SecureChain communicates that consequential civic actions are understandable, traceable and protected. The interface is calm, precise, transparent and accessible. It must not look like a crypto trading terminal or a generic admin dashboard.
 
-- **Default Theme — Warm Civic Paper (Light Mode)**:
-  - Canvas: `#F5F3EE` (archival warm off-white)
-  - Elevated Paper: `#FFFFFF` / `#FBFAF7`
-  - Structural Tint: `#EAE6DD`
-  - Primary Ink: `#162436` (deep civic navy-ink)
-  - Secondary Ink: `#425163`
-  - Verified Emerald: `#0F766E` (cryptographic validity, quorum finality)
-  - Civic Slate/Gold Accent: `#8B6B2E` (seals & audit milestones, restrained)
-  - Alert Crimson: `#B91C1C` (NOTA, rejection, invalid proof)
-- **Optional Dark Mode**: Existing Charcoal Ledger remains available as an explicit user accessibility toggle (`data-theme="dark"`), never forced as the default landing impression.
-- **Typography**:
-  - Civic Headings: `'Source Serif 4'` (institutional authority & clarity)
-  - Interface & Ballot Flow: `'Public Sans'` (government-grade readability & WCAG contrast)
-  - Hashes / Merkle Roots / Proofs: `'Fira Code'` (`tabular-nums`)
-- **Geometry & Depth**: Accessible soft elevation, clear ballot selection states, calm generous spacing, and crisp visual step timelines for cryptographic proof explanations. Zero distracting particles or blinking orbs during voting.
+**Emotional targets:** confidence, clarity, fairness, accountability and calm.
 
-## 2. Core Governance Experiences
+## 2. Art direction: Civic Ledger / Deep Teal
 
-- **Landing & Identity Access**: Calm civic overview with clear election lifecycle steps and accessible voter/auditor sign-in.
-- **Ballot Flow**: Unambiguous step-by-step ballot selection, explicit confirmation, client-side ZK proof progress, and verifiable receipt download.
-- **Chain & Audit Explorer**: Interactive PBFT block linkage, Merkle root verification, and zero-knowledge nullifier lookup backed by real PostgreSQL data.
+| Token | Value | Use |
+|---|---:|---|
+| `chalk-50` | `#F7F6F1` | Primary canvas |
+| `paper-100` | `#ECEAE2` | Secondary canvas |
+| `navy-950` | `#142638` | Primary text / strong surfaces |
+| `navy-800` | `#243E54` | Navigation and emphasis |
+| `slate-600` | `#526574` | Secondary text |
+| `teal-700` | `#176B63` | Brand / verified |
+| `teal-100` | `#DCECE7` | Verification surface |
+| `copper-500` | `#B86B45` | Caution / secondary emphasis |
+| `ochre-400` | `#D8B65C` | Important milestone, sparingly |
+| `green-700` | `#28734D` | Success |
+| `red-700` | `#A33D3D` | Error / critical |
+| `white` | `#FFFFFF` | Document surfaces |
 
-## 3. Security & Verification
+Primary mode is warm civic paper (`#F7F6F1`). Optional dark mode (`data-theme="dark"`) uses calibrated navy and charcoal with preserved contrast.
 
-- Never compromise ballot secrecy, ZKP (`zkpClient.js`), Paillier homomorphic tallying, vault decryption, or auth safeguards.
-- Maintain WCAG AA/AAA contrast and verify via `.agents/workflows/visual-qa.md`.
+### Typography
+- Editorial / long-form: **Source Serif 4** (`font-serif`) for election titles, explanatory headings and formal documents.
+- Interface: **Public Sans** (`font-sans`) for controls, navigation, forms and tables.
+- Technical: **Fira Code** (`font-mono`) for hashes, transaction IDs, block references and cryptographic details.
+- Tabular numerals (`tabular-nums`) for timestamps, balances and counts.
+
+## 3. Shape language, motion & guardrails
+
+- Fine `1px` rules to structure dense records; document-like surfaces (`#FFFFFF` in light mode) for ballots and receipts.
+- Motion: `180-260ms` step transitions, `300-450ms` receipt settle, zero confetti, zero bouncing seals, zero motion implying finality before server confirmation.
+- Preserve existing authentication, election lifecycle, ballot handling, ZKP/Paillier/Shamir verification, database schema, APIs and deployment behavior.

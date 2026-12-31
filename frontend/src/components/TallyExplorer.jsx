@@ -143,7 +143,7 @@ export default function TallyExplorer() {
           <ChartIcon className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-ink">Public Tally Explorer</h2>
+          <h2 className="font-serif text-2xl font-semibold text-ink">Public Tally Explorer</h2>
           <p className="text-xs font-mono text-ink-muted">
             VERIFIABLE PAILLIER HOMOMORPHIC AGGREGATION
           </p>

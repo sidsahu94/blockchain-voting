@@ -18,8 +18,8 @@ export default defineConfig({
         name: 'SecureChain Verifiable Voting Ledger',
         short_name: 'SecureChain',
         description: 'Zero-Knowledge Proof and PBFT verifiable voting system with client-side hardware vaults.',
-        theme_color: '#101314',
-        background_color: '#101314',
+        theme_color: '#176B63',
+        background_color: '#F7F6F1',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

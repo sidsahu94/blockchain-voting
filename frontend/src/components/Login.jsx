@@ -57,10 +57,10 @@ export default function Login({ onOpenLegal, theme, onToggleTheme }) {
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Civic Paper theme' : 'Charcoal theme'}
+              aria-label={theme === 'light' ? 'Navy Dark theme' : 'Civic Paper theme'}
               className="px-3 py-2 text-xs font-mono border border-ink/18 bg-inset hover:bg-stone text-ink-secondary hover:text-ink rounded-sm transition-colors duration-150"
             >
-              {theme === 'dark' ? 'Civic Paper' : 'Charcoal'}
+              {theme === 'light' ? 'Navy Dark' : 'Civic Paper'}
             </button>
           )}
           <button
@@ -179,7 +179,7 @@ export default function Login({ onOpenLegal, theme, onToggleTheme }) {
               <div className="text-[11px] font-mono text-cyanledger-ink mb-1">
                 VOTER &amp; AUDITOR ACCESS
               </div>
-              <h2 id="login-heading" className="text-xl font-semibold text-ink">
+              <h2 id="login-heading" className="font-serif text-2xl font-semibold text-ink">
                 Sign In to Governance Node
               </h2>
               <p className="text-xs text-ink-secondary mt-1">

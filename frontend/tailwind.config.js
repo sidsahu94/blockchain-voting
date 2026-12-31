@@ -8,8 +8,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        serif: ['"Source Serif 4"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        sans: ['"Public Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
       },
       colors: {
         paper: 'rgb(var(--sc-paper) / <alpha-value>)',
@@ -22,19 +23,23 @@ export default {
           muted: 'rgb(var(--sc-ink-muted) / <alpha-value>)'
         },
         pine: {
-          DEFAULT: 'rgb(var(--sc-blue) / <alpha-value>)',
-          hover: 'rgb(var(--sc-blue-hover) / <alpha-value>)',
-          soft: 'rgb(var(--sc-blue-soft) / <alpha-value>)',
-          ink: 'rgb(var(--sc-blue-ink) / <alpha-value>)'
+          DEFAULT: 'rgb(var(--sc-teal) / <alpha-value>)',
+          hover: 'rgb(var(--sc-teal-hover) / <alpha-value>)',
+          soft: 'rgb(var(--sc-teal-soft) / <alpha-value>)',
+          ink: 'rgb(var(--sc-teal-ink) / <alpha-value>)'
         },
         cyanledger: {
-          DEFAULT: 'rgb(var(--sc-cyan) / <alpha-value>)',
-          ink: 'rgb(var(--sc-cyan-ink) / <alpha-value>)'
+          DEFAULT: 'rgb(var(--sc-accent) / <alpha-value>)',
+          ink: 'rgb(var(--sc-accent-ink) / <alpha-value>)'
+        },
+        copper: {
+          DEFAULT: 'rgb(var(--sc-copper) / <alpha-value>)',
+          ink: 'rgb(var(--sc-copper-ink) / <alpha-value>)'
         },
         crimson: {
-          DEFAULT: 'rgb(var(--sc-crimson) / <alpha-value>)',
-          soft: 'rgb(var(--sc-crimson-soft) / <alpha-value>)',
-          ink: 'rgb(var(--sc-crimson-ink) / <alpha-value>)'
+          DEFAULT: 'rgb(var(--sc-red) / <alpha-value>)',
+          soft: 'rgb(var(--sc-red-soft) / <alpha-value>)',
+          ink: 'rgb(var(--sc-red-ink) / <alpha-value>)'
         },
         ochre: {
           DEFAULT: 'rgb(var(--sc-ochre) / <alpha-value>)',
